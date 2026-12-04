@@ -16,9 +16,9 @@
       "versions": [
         {
           "version": "0.7.0",
-          "date": "2026-12-04T12:58:00Z",
+          "date": "2026-12-04T13:49:43Z",
           "downloadURL": "https://github.com/ucoooa/SideStore/releases/download/nightly/SideStore.ipa",
-          "size": 30676352,
+          "size": 30666781,
           "minOSVersion": "15.0"
         }
       ],
@@ -28,9 +28,9 @@
           "releases": [
             {
               "version": "0.7.0",
-              "date": "2026-12-04T12:58:00Z",
+              "date": "2026-12-04T13:49:43Z",
               "downloadURL": "https://github.com/ucoooa/SideStore/releases/download/nightly/SideStore.ipa",
-              "size": 30676352,
+              "size": 30666781,
               "minOSVersion": "15.0"
             }
           ]
