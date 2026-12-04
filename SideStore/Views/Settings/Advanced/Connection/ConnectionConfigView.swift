@@ -102,14 +102,12 @@ struct ConnectionConfigView: View {
                             text: Binding<String?>(get: { draftOverrideTunnelPeerIp }, set: { draftOverrideTunnelPeerIp = $0 ?? "" }),
                             editable: true
                         )
-                        if minimuxer.gateway.pairingFileType == .rppairing {
-                            networkConfigRow(
-                                label: "RemotePair Port",
-                                text: Binding<String?>(get: { draftRemotePairingPortOverride }, set: { draftRemotePairingPortOverride = $0 ?? "" }),
-                                editable: true,
-                                isPort: true
-                            )
-                        }
+                        networkConfigRow(
+                            label: "RemotePair Port",
+                            text: Binding<String?>(get: { draftRemotePairingPortOverride }, set: { draftRemotePairingPortOverride = $0 ?? "" }),
+                            editable: true,
+                            isPort: true
+                        )
                         if !config.overrideTunnelPeerIp.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
                             networkConfigRow(
                                 label: "Active",
@@ -133,14 +131,12 @@ struct ConnectionConfigView: View {
                             text: Binding<String?>(get: { draftRemoteServerIp }, set: { draftRemoteServerIp = $0 ?? "" }),
                             editable: true
                         )
-                        if minimuxer.gateway.pairingFileType == .rppairing {
-                            networkConfigRow(
-                                label: "RemotePair Port",
-                                text: Binding<String?>(get: { draftRemotePairingPortOverride }, set: { draftRemotePairingPortOverride = $0 ?? "" }),
-                                editable: true,
-                                isPort: true
-                            )
-                        }
+                        networkConfigRow(
+                            label: "RemotePair Port",
+                            text: Binding<String?>(get: { draftRemotePairingPortOverride }, set: { draftRemotePairingPortOverride = $0 ?? "" }),
+                            editable: true,
+                            isPort: true
+                        )
                         networkConfigRow(
                             label: "Reachable",
                             text: Binding<String?>(get: { config.remoteActive.rawValue }, set: { _ in }),
@@ -292,12 +288,10 @@ struct ConnectionConfigView: View {
                 }
             }
         }
-        if minimuxer.gateway.pairingFileType == .rppairing {
-            let portStr = draftRemotePairingPortOverride.trimmingCharacters(in: .whitespacesAndNewlines)
-            if !portStr.isEmpty {
-                guard let port = UInt16(portStr), port > 0 else {
-                    return "RemotePair Port must be a valid number between 1 and 65535 or left empty for auto-discovery."
-                }
+        let portStr = draftRemotePairingPortOverride.trimmingCharacters(in: .whitespacesAndNewlines)
+        if !portStr.isEmpty {
+            guard let port = UInt16(portStr), port > 0 else {
+                return "RemotePair Port must be a valid number between 1 and 65535 or left empty for auto-discovery."
             }
         }
         if UserDefaults.standard.enableEMPforWireguard || UserDefaults.standard.alwaysShowWireGuardConfig {
@@ -331,13 +325,13 @@ struct ConnectionConfigView: View {
         config.remoteServerIp = draftRemoteServerIp
         config.wireguardServerHost = draftWireGuardServerHost.trimmingCharacters(in: .whitespaces)
         config.wireguardServerPort = UInt16(draftWireGuardServerPort)!
+        let portStr = draftRemotePairingPortOverride.trimmingCharacters(in: .whitespacesAndNewlines)
+        if let port = Int(portStr), port > 0 && port <= 65535 {
+            UserDefaults.standard.remotePairingPortOverride = port
+        } else {
+            UserDefaults.standard.remotePairingPortOverride = 0
+        }
         if minimuxer.gateway.pairingFileType == .rppairing {
-            let portStr = draftRemotePairingPortOverride.trimmingCharacters(in: .whitespacesAndNewlines)
-            if let port = Int(portStr), port > 0 && port <= 65535 {
-                UserDefaults.standard.remotePairingPortOverride = port
-            } else {
-                UserDefaults.standard.remotePairingPortOverride = 0
-            }
             syncMinimuxerBackendFromUserDefaults()
             try? await fetchUDID(forceLive: true)
         }
