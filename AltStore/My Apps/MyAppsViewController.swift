@@ -349,9 +349,38 @@ private extension MyAppsViewController
                 cell.deactivateBadge?.transform = CGAffineTransform.identity.scaledBy(x: 0.33, y: 0.33)
             }
             
-            cell.bannerView.button.configure(for: installedApp)
-            cell.bannerView.button.isIndicatingActivity = false
-            cell.bannerView.configure(for: installedApp, action: .custom(cell.bannerView.button.title(for: .normal) ?? ""))
+            let currentDate = Date()
+            let isExpired = currentDate > installedApp.expirationDate
+            
+            if installedApp.hasUpdate
+            {
+                // This app has an update available: show an UPDATE pill instead
+                // of the expiry countdown. Tapping it updates the app directly.
+                // configure(for:action: nil) resolves the action from hasUpdate,
+                // so the button shows "UPDATE" (and re-attaches in-progress
+                // installation progress, if any).
+                cell.bannerView.configure(for: installedApp, action: nil)
+                
+                cell.bannerView.buttonLabel.isHidden = isExpired || installedApp.certificateStatus == .revoked
+                cell.bannerView.buttonLabel.text = NSLocalizedString("Update Available", comment: "")
+                
+                cell.bannerView.button.removeTarget(self, action: nil, for: .primaryActionTriggered)
+                cell.bannerView.button.addTarget(self, action: #selector(MyAppsViewController.updateApp(_:)), for: .primaryActionTriggered)
+            }
+            else
+            {
+                cell.bannerView.button.configure(for: installedApp)
+                cell.bannerView.button.isIndicatingActivity = false
+                cell.bannerView.configure(for: installedApp, action: .custom(cell.bannerView.button.title(for: .normal) ?? ""))
+                
+                cell.bannerView.buttonLabel.isHidden = isExpired || installedApp.certificateStatus == .revoked
+                cell.bannerView.buttonLabel.text = NSLocalizedString("Expires in", comment: "")
+                
+                cell.bannerView.button.removeTarget(self, action: nil, for: .primaryActionTriggered)
+                cell.bannerView.button.addTarget(self, action: #selector(MyAppsViewController.refreshApp(_:)), for: .primaryActionTriggered)
+                
+                cell.bannerView.button.accessibilityLabel = String(format: NSLocalizedString("Refresh %@", comment: ""), installedApp.name)
+            }
             
             if cell.bundleIdentifier != installedApp.bundleIdentifier
             {
@@ -359,16 +388,6 @@ private extension MyAppsViewController
                 cell.bannerView.iconImageView.image = nil
                 cell.bannerView.iconImageView.isIndicatingActivity = true
             }
-            
-            let currentDate = Date()
-            let isExpired = currentDate > installedApp.expirationDate
-            cell.bannerView.buttonLabel.isHidden = isExpired || installedApp.certificateStatus == .revoked
-            cell.bannerView.buttonLabel.text = NSLocalizedString("Expires in", comment: "")
-            
-            cell.bannerView.button.removeTarget(self, action: nil, for: .primaryActionTriggered)
-            cell.bannerView.button.addTarget(self, action: #selector(MyAppsViewController.refreshApp(_:)), for: .primaryActionTriggered)
-            
-            cell.bannerView.button.accessibilityLabel = String(format: NSLocalizedString("Refresh %@", comment: ""), installedApp.name)
             
             if let storeApp = installedApp.storeApp, storeApp.isPledgeRequired, !storeApp.isPledged
             {
@@ -489,6 +508,15 @@ private extension MyAppsViewController
 {
     func update()
     {
+        // Keep the Home Screen icon badge in sync here on the foreground too.
+        // The updates section was removed, but the badge must still clear as
+        // soon as there are no pending updates left (AppDelegate only updates
+        // it on background fetch).
+        if let updates = try? DatabaseManager.shared.viewContext.fetch(InstalledApp.supportedUpdatesFetchRequest())
+        {
+            UIApplication.shared.applicationIconBadgeNumber = updates.count
+        }
+        
         // Reloading collection view when not visible can mess with cell margins.
         guard self.isViewLoaded && self.view.window != nil else { return }
         
@@ -583,6 +611,35 @@ private extension MyAppsViewController
         
         let installedApp = self.dataSource.item(at: indexPath)
         self.refresh(installedApp)
+    }
+    
+    @IBAction func updateApp(_ sender: UIButton)
+    {
+        let point = self.collectionView.convert(sender.center, from: sender.superview)
+        guard let indexPath = self.collectionView.indexPathForItem(at: point) else { return }
+        guard let button = sender as? PillButton else { return }
+        
+        let installedApp = self.dataSource.item(at: indexPath)
+        
+        let progress = AppManager.shared.update(installedApp, presentingViewController: self) { [weak self] result in
+            DispatchQueue.main.async {
+                guard let self else { return }
+                
+                if case .failure(let error) = result, !(error is CancellationError)
+                {
+                    ToastView(error: error).show(in: self)
+                }
+                
+                // Force a reconfigure: the FRC only marks inserts/deletes as
+                // active-app changes, so a plain version change does not trigger
+                // update() by itself. This makes the pill go back to the expiry
+                // countdown (hasUpdate is now false), clears the button progress
+                // and re-syncs the Home Screen icon badge.
+                self.update()
+            }
+        }
+        
+        button.progress = progress
     }
     
     @IBAction func refreshAllApps(_ sender: UIBarButtonItem)

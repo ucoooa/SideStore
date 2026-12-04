@@ -195,8 +195,11 @@ private extension BrowseViewController
         
         if let source = self.source
         {
+            // When browsing a single source ("View All Apps" from a source),
+            // include the store app itself, otherwise a source containing
+            // only SideStore shows "No Apps".
             let filterPredicate = NSPredicate(format: "%K == %@", #keyPath(StoreApp._source), source)
-            fetchRequest.predicate = NSCompoundPredicate(andPredicateWithSubpredicates: [filterPredicate, predicate])
+            fetchRequest.predicate = NSCompoundPredicate(andPredicateWithSubpredicates: [filterPredicate, StoreApp.visibleAppsPredicateIncludingStoreApp])
         }
         else if let category = self.category
         {

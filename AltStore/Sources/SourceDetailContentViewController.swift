@@ -215,7 +215,7 @@ private extension SourceDetailContentViewController
         
         let dataSource = ArrayCollectionViewPrefetchingDataSource<StoreApp, UIImage>(items: limitedFeaturedApps)
         dataSource.cellIdentifierHandler = { _ in "AppCell" }
-        dataSource.predicate = StoreApp.visibleAppsPredicate
+        dataSource.predicate = StoreApp.visibleAppsPredicateIncludingStoreApp
         dataSource.cellConfigurationHandler = { [weak self] (cell, storeApp, indexPath) in
             let cell = cell as! AppBannerCollectionViewCell
             cell.tintColor = storeApp.tintColor

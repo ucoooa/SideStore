@@ -220,7 +220,7 @@ private extension SourcesViewController
             cell.bannerView.iconImageView.image = nil
             cell.bannerView.iconImageView.isIndicatingActivity = true
             
-            let numberOfApps = source.apps.filter { StoreApp.visibleAppsPredicate.evaluate(with: $0) }.count
+            let numberOfApps = source.apps.filter { StoreApp.visibleAppsPredicateIncludingStoreApp.evaluate(with: $0) }.count
             
             UIView.performWithoutAnimation {
                 cell.bannerView.button.style = .custom

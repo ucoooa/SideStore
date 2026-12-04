@@ -655,6 +655,18 @@ public extension StoreApp
         return predicate
     }
     
+    // Same as visibleAppsPredicate, but does NOT exclude the store app itself,
+    // so a source containing only SideStore can show it in the Sources list
+    // count and in "View All Apps". Only used on the Sources line; Browse,
+    // News and Featured keep using visibleAppsPredicate.
+    class var visibleAppsPredicateIncludingStoreApp: NSPredicate {
+        let predicate = NSPredicate(format: "((%K == NO) OR (%K == NO) OR (%K == YES))",
+                                    #keyPath(StoreApp.isPledgeRequired),
+                                    #keyPath(StoreApp.isHiddenWithoutPledge),
+                                    #keyPath(StoreApp.isPledged))
+        return predicate
+    }
+    
     class var otherCategoryPredicate: NSPredicate {
         let knownCategories = StoreCategory.allCases.lazy.filter { $0 != .other }.map { $0.rawValue }
         
