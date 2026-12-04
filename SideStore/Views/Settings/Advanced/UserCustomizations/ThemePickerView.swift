@@ -54,8 +54,8 @@ struct ThemePickerView: View {
     private var previewSection: some View {
         VStack(alignment: .leading, spacing: 8) {
             Text("LIVE INTERFACE PREVIEW")
-                .font(.system(size: 13, weight: .semibold))
-                .foregroundColor(.secondary)
+                .font(.system(size: 13, weight: .bold))
+                .foregroundColor(.primary)
                 .padding(.horizontal, 16)
             
             VStack(spacing: 16) {
@@ -112,14 +112,14 @@ struct ThemePickerView: View {
     private var colorWheelSection: some View {
         VStack(alignment: .leading, spacing: 8) {
             Text("COLOR SELECTION & WHEEL")
-                .font(.system(size: 13, weight: .semibold))
-                .foregroundColor(.secondary)
+                .font(.system(size: 13, weight: .bold))
+                .foregroundColor(.primary)
                 .padding(.horizontal, 16)
 
             VStack(spacing: 0) {
                 HStack {
                     Text("Full Spectrum Color Wheel")
-                        .font(.system(size: 17, weight: .bold))
+                        .font(.system(size: 17, weight: .regular))
                         .foregroundColor(.primary)
                     Spacer()
                     ColorPicker("", selection: $selectedColor, supportsOpacity: false)
@@ -141,8 +141,8 @@ struct ThemePickerView: View {
     private var presetsSection: some View {
         VStack(alignment: .leading, spacing: 8) {
             Text("PRESET THEMES")
-                .font(.system(size: 13, weight: .semibold))
-                .foregroundColor(.secondary)
+                .font(.system(size: 13, weight: .bold))
+                .foregroundColor(.primary)
                 .padding(.horizontal, 16)
 
             VStack(spacing: 0) {
@@ -174,7 +174,7 @@ struct ThemePickerView: View {
                         )
 
                     Text(preset.name)
-                        .font(.system(size: 16, weight: .semibold))
+                        .font(.system(size: 16, weight: .regular))
                         .foregroundColor(.primary)
                         .padding(.leading, 8)
 
@@ -211,8 +211,8 @@ struct ThemePickerView: View {
 
         return VStack(alignment: .leading, spacing: 8) {
             Text("PRECISE COLOR METRICS")
-                .font(.system(size: 13, weight: .semibold))
-                .foregroundColor(.secondary)
+                .font(.system(size: 13, weight: .bold))
+                .foregroundColor(.primary)
                 .padding(.horizontal, 16)
 
             VStack(spacing: 0) {
@@ -235,7 +235,7 @@ struct ThemePickerView: View {
             HStack {
                 Spacer()
                 Text("Reset to SideStore Classic")
-                    .font(.system(size: 16, weight: .semibold))
+                    .font(.system(size: 16, weight: .regular))
                     .foregroundColor(.red)
                 Spacer()
             }
@@ -256,8 +256,8 @@ struct ThemePickerView: View {
                 .foregroundColor(.secondary)
             Spacer()
             Text(value)
-                .font(.system(size: 15, weight: .semibold, design: .monospaced))
-                .foregroundColor(.primary)
+                .font(.system(size: 15, weight: .regular, design: .monospaced))
+                .foregroundColor(.secondary)
         }
         .padding(.horizontal, 16)
         .padding(.vertical, 12)

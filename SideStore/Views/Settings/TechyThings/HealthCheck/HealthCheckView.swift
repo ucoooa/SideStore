@@ -54,7 +54,7 @@ struct HealthCheckView: View {
             }
             
             // Section 2: Core Dependencies
-            Section(header: Text("Core Requirements")) {
+            Section(header: Text("Core Requirements").font(.system(size: 13, weight: .bold)).foregroundColor(.primary)) {
                 DependencyRow(
                     title: "Network Connectivity",
                     subtitle: viewModel.networkSatisfied == nil ? "Unknown" : (viewModel.isWifiSatisfied ? "Wi-Fi Active" : "No Connection"),
@@ -93,7 +93,7 @@ struct HealthCheckView: View {
             }
             
             // Section 3: JIT Dependencies
-            Section(header: Text("JIT Requirements")) {
+            Section(header: Text("JIT Requirements").font(.system(size: 13, weight: .bold)).foregroundColor(.primary)) {
                 DependencyRow(
                     title: "Developer Disk Image (DDI)",
                     subtitle: viewModel.isDDIMounted ? "Mounted" : "Not Mounted (JIT unavailable)",
@@ -103,7 +103,7 @@ struct HealthCheckView: View {
             }
             
             // Section 4: Connection Configuration
-            Section(header: Text("Connection Configuration")) {
+            Section(header: Text("Connection Configuration").font(.system(size: 13, weight: .bold)).foregroundColor(.primary)) {
                 HStack {
                     Text("Connection Mode")
                     Spacer()
@@ -139,7 +139,7 @@ struct HealthCheckView: View {
             }
             
             // Section 4: All Active Interfaces
-            Section(header: Text("Active Network Interfaces")) {
+            Section(header: Text("Active Network Interfaces").font(.system(size: 13, weight: .bold)).foregroundColor(.primary)) {
                 if viewModel.availableInterfaces.isEmpty {
                     Text("No active interfaces scanned.")
                         .foregroundColor(.secondary)
@@ -259,7 +259,7 @@ struct InterfaceRow: View {
                     .frame(width: 36, alignment: .leading)
                 
                 Text(iface.name)
-                    .fontWeight(.semibold)
+                    .fontWeight(.regular)
                 
                 Text(iface.type.rawValue)
                     .font(.caption)

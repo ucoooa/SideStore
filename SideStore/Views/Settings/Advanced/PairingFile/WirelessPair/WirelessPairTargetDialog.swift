@@ -76,7 +76,7 @@ struct WirelessPairTargetDialog: View {
             Text("LOCAL NETWORK INTERFACES")
                 .font(.caption)
                 .fontWeight(.bold)
-                .foregroundColor(.secondary)
+                .foregroundColor(.primary)
                 .padding(.horizontal, 4)
             
             if viewModel.activeInterfaces.isEmpty {
@@ -102,7 +102,7 @@ struct WirelessPairTargetDialog: View {
                 .frame(width: 5, height: 5)
             
             Text(name)
-                .font(.system(size: 11, weight: .semibold))
+                .font(.system(size: 11, weight: .regular))
                 .foregroundColor(.secondary)
         }
         .padding(.horizontal, 7)
@@ -137,7 +137,7 @@ struct WirelessPairTargetDialog: View {
                     
                     Text(iface.name)
                         .font(.subheadline)
-                        .fontWeight(.bold)
+                        .fontWeight(.regular)
                         .foregroundColor(.primary)
                     
                     interfaceTypeTag(name: iface.type.rawValue, color: tagColor)
@@ -197,7 +197,7 @@ struct WirelessPairTargetDialog: View {
             Text("CONFIGURED ENDPOINT")
                 .font(.caption)
                 .fontWeight(.bold)
-                .foregroundColor(.secondary)
+                .foregroundColor(.primary)
                 .padding(.horizontal, 4)
             
             fallbackEndpointRow
@@ -208,7 +208,7 @@ struct WirelessPairTargetDialog: View {
             Text("DISCOVERED NEARBY")
                 .font(.caption)
                 .fontWeight(.bold)
-                .foregroundColor(.secondary)
+                .foregroundColor(.primary)
                 .padding(.horizontal, 4)
             
             if viewModel.discoveredTargets.isEmpty {
@@ -263,7 +263,7 @@ struct WirelessPairTargetDialog: View {
                 
                 Text(target.name)
                     .font(.footnote)
-                    .fontWeight(.bold)
+                    .fontWeight(.regular)
                     .foregroundColor(.primary)
                 
                 VStack(alignment: .leading, spacing: 3) {
@@ -346,7 +346,7 @@ struct WirelessPairTargetDialog: View {
                 
                 Text("Configured Target")
                     .font(.footnote)
-                    .fontWeight(.bold)
+                    .fontWeight(.regular)
                     .foregroundColor(.primary)
                 
                 let isV6 = fallback.ip.contains(":")

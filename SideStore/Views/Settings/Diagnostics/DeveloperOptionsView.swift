@@ -53,8 +53,8 @@ struct DeveloperOptionsView: View {
                 // Section 1: Logging & Diagnostics
                 VStack(alignment: .leading, spacing: 8) {
                     Text("LOGGING & DIAGNOSTICS")
-                        .font(.system(size: 13, weight: .semibold))
-                        .foregroundColor(.secondary)
+                        .font(.system(size: 13, weight: .bold))
+                        .foregroundColor(.primary)
                         .padding(.horizontal, 16)
                     
                     VStack(spacing: 0) {
@@ -143,7 +143,7 @@ struct DeveloperOptionsView: View {
                         NavigationLink(destination: OperationsLoggingControlView()) {
                             HStack {
                                 Text("Operations Logging Control")
-                                    .font(.system(size: 17, weight: .bold))
+                                    .font(.system(size: 17, weight: .regular))
                                     .foregroundColor(.primary)
                                 Spacer()
                                 Image(systemName: "chevron.right")
@@ -166,8 +166,8 @@ struct DeveloperOptionsView: View {
                     let title = "TOP SHELF OPTIONS"
                     #endif
                     Text(title)
-                        .font(.system(size: 13, weight: .semibold))
-                        .foregroundColor(.secondary)
+                        .font(.system(size: 13, weight: .bold))
+                        .foregroundColor(.primary)
                         .padding(.horizontal, 16)
                     
                     VStack(spacing: 0) {
@@ -183,7 +183,7 @@ struct DeveloperOptionsView: View {
                                 let title = "Reload Top Shelf"
                                 #endif
                                 Text(title)
-                                    .font(.system(size: 17, weight: .bold))
+                                    .font(.system(size: 17, weight: .regular))
                                     .foregroundColor(.primary)
                                 Spacer()
                             }
@@ -205,7 +205,7 @@ struct DeveloperOptionsView: View {
                                 let title = "Rotate Top Shelf Log"
                                 #endif
                                 Text(title)
-                                    .font(.system(size: 17, weight: .bold))
+                                    .font(.system(size: 17, weight: .regular))
                                     .foregroundColor(.primary)
                                 Spacer()
                             }
@@ -220,8 +220,8 @@ struct DeveloperOptionsView: View {
                 // Section 2: Database Options
                 VStack(alignment: .leading, spacing: 8) {
                     Text("DATABASE OPTIONS")
-                        .font(.system(size: 13, weight: .semibold))
-                        .foregroundColor(.secondary)
+                        .font(.system(size: 13, weight: .bold))
+                        .foregroundColor(.primary)
                         .padding(.horizontal, 16)
                     
                     VStack(spacing: 0) {
@@ -231,7 +231,7 @@ struct DeveloperOptionsView: View {
                                     .font(.system(size: 18, weight: .semibold))
                                     .foregroundColor(.primary)
                                 Text("Export Database")
-                                    .font(.system(size: 17, weight: .bold))
+                                    .font(.system(size: 17, weight: .regular))
                                     .foregroundColor(.primary)
                                 Spacer()
                                 if isExportingDB {
@@ -252,7 +252,7 @@ struct DeveloperOptionsView: View {
                                     .font(.system(size: 18, weight: .semibold))
                                     .foregroundColor(Color(red: 1.0, green: 0.27, blue: 0.27))
                                 Text("Clear Refresh Attempts")
-                                    .font(.system(size: 17, weight: .bold))
+                                    .font(.system(size: 17, weight: .regular))
                                     .foregroundColor(Color(red: 1.0, green: 0.27, blue: 0.27))
                                 Spacer()
                             }
@@ -268,7 +268,7 @@ struct DeveloperOptionsView: View {
                                     .font(.system(size: 18, weight: .semibold))
                                     .foregroundColor(Color(red: 1.0, green: 0.27, blue: 0.27))
                                 Text("Delete Database")
-                                    .font(.system(size: 17, weight: .bold))
+                                    .font(.system(size: 17, weight: .regular))
                                     .foregroundColor(Color(red: 1.0, green: 0.27, blue: 0.27))
                                 Spacer()
                             }
@@ -284,7 +284,7 @@ struct DeveloperOptionsView: View {
                                     .font(.system(size: 18, weight: .semibold))
                                     .foregroundColor(Color(red: 1.0, green: 0.27, blue: 0.27))
                                 Text("Clear Keychain Items")
-                                    .font(.system(size: 17, weight: .bold))
+                                    .font(.system(size: 17, weight: .regular))
                                     .foregroundColor(Color(red: 1.0, green: 0.27, blue: 0.27))
                                 Spacer()
                             }
@@ -309,8 +309,8 @@ struct DeveloperOptionsView: View {
                 // Section 3: WireGuard Configuration
                 VStack(alignment: .leading, spacing: 8) {
                     Text("WIREGUARD CONFIGURATION")
-                        .font(.system(size: 13, weight: .semibold))
-                        .foregroundColor(.secondary)
+                        .font(.system(size: 13, weight: .bold))
+                        .foregroundColor(.primary)
                         .padding(.horizontal, 16)
                     
                     VStack(spacing: 0) {
@@ -320,7 +320,7 @@ struct DeveloperOptionsView: View {
                                     .font(.system(size: 18, weight: .semibold))
                                     .foregroundColor(.primary)
                                 Text("Start EMProxy")
-                                    .font(.system(size: 17, weight: .bold))
+                                    .font(.system(size: 17, weight: .regular))
                                     .foregroundColor(.primary)
                                 Spacer()
                             }
@@ -336,7 +336,7 @@ struct DeveloperOptionsView: View {
                                     .font(.system(size: 18, weight: .semibold))
                                     .foregroundColor(.primary)
                                 Text("Stop EMProxy")
-                                    .font(.system(size: 17, weight: .bold))
+                                    .font(.system(size: 17, weight: .regular))
                                     .foregroundColor(.primary)
                                 Spacer()
                             }
@@ -360,8 +360,8 @@ struct DeveloperOptionsView: View {
                 
                 VStack(alignment: .leading, spacing: 8) {
                     Text("BACKGROUND SERVICE")
-                        .font(.system(size: 13, weight: .semibold))
-                        .foregroundColor(.secondary)
+                        .font(.system(size: 13, weight: .bold))
+                        .foregroundColor(.primary)
                         .padding(.horizontal, 16)
                     
                     VStack(spacing: 0) {
@@ -371,7 +371,7 @@ struct DeveloperOptionsView: View {
                                     .font(.system(size: 18, weight: .semibold))
                                     .foregroundColor(.primary)
                                 Text("Start Background Service")
-                                    .font(.system(size: 17, weight: .bold))
+                                    .font(.system(size: 17, weight: .regular))
                                     .foregroundColor(.primary)
                                 Spacer()
                             }
@@ -387,7 +387,7 @@ struct DeveloperOptionsView: View {
                                     .font(.system(size: 18, weight: .semibold))
                                     .foregroundColor(.primary)
                                 Text("Stop Background Service")
-                                    .font(.system(size: 17, weight: .bold))
+                                    .font(.system(size: 17, weight: .regular))
                                     .foregroundColor(.primary)
                                 Spacer()
                             }
@@ -402,14 +402,14 @@ struct DeveloperOptionsView: View {
                 // Section: Device (TCP) Probe Timeout
                 VStack(alignment: .leading, spacing: 8) {
                     Text("DEVICE (TCP) PROBE TIMEOUT")
-                        .font(.system(size: 13, weight: .semibold))
-                        .foregroundColor(.secondary)
+                        .font(.system(size: 13, weight: .bold))
+                        .foregroundColor(.primary)
                         .padding(.horizontal, 16)
                     
                     VStack(spacing: 0) {
                         HStack(spacing: 12) {
                             Text("Timeout (ms)")
-                                .font(.system(size: 17, weight: .bold))
+                                .font(.system(size: 17, weight: .regular))
                                 .foregroundColor(.primary)
                             
                             Spacer()
@@ -417,7 +417,7 @@ struct DeveloperOptionsView: View {
                             TextField("ms", text: $tcpProbeTimeoutText)
                                 .keyboardType(.numberPad)
                                 .multilineTextAlignment(.trailing)
-                                .foregroundColor(.primary)
+                                .foregroundColor(.secondary)
                                 .font(.system(size: 17))
                                 .frame(width: 90)
                                 .onChange(of: tcpProbeTimeoutText) { newValue in
@@ -445,7 +445,7 @@ struct DeveloperOptionsView: View {
                                     .font(.system(size: 18, weight: .semibold))
                                     .foregroundColor(.primary)
                                 Text("Use Default (\(AppConstants.Minimuxer.defaultTCPProbeTimeoutMs) ms)")
-                                    .font(.system(size: 17, weight: .bold))
+                                    .font(.system(size: 17, weight: .regular))
                                     .foregroundColor(.primary)
                                 Spacer()
                             }
@@ -460,8 +460,8 @@ struct DeveloperOptionsView: View {
                 // Section: Connection Config
                 VStack(alignment: .leading, spacing: 8) {
                     Text("CONNECTION CONFIG")
-                        .font(.system(size: 13, weight: .semibold))
-                        .foregroundColor(.secondary)
+                        .font(.system(size: 13, weight: .bold))
+                        .foregroundColor(.primary)
                         .padding(.horizontal, 16)
                     
                     VStack(spacing: 0) {
@@ -491,8 +491,8 @@ struct DeveloperOptionsView: View {
                 // Section 3: Account Management
                 VStack(alignment: .leading, spacing: 8) {
                     Text("ACCOUNT MANAGEMENT")
-                        .font(.system(size: 13, weight: .semibold))
-                        .foregroundColor(.secondary)
+                        .font(.system(size: 13, weight: .bold))
+                        .foregroundColor(.primary)
                         .padding(.horizontal, 16)
                     
                     VStack(spacing: 0) {
@@ -502,7 +502,7 @@ struct DeveloperOptionsView: View {
                                     .font(.system(size: 18, weight: .semibold))
                                     .foregroundColor(.primary)
                                 Text("Import Account JSON")
-                                    .font(.system(size: 17, weight: .bold))
+                                    .font(.system(size: 17, weight: .regular))
                                     .foregroundColor(.primary)
                                 Spacer()
                             }
@@ -530,7 +530,7 @@ struct DeveloperOptionsView: View {
                                     .font(.system(size: 18, weight: .semibold))
                                     .foregroundColor(.primary)
                                 Text("Export Account JSON")
-                                    .font(.system(size: 17, weight: .bold))
+                                    .font(.system(size: 17, weight: .regular))
                                     .foregroundColor(.primary)
                                 Spacer()
                             }
@@ -545,8 +545,8 @@ struct DeveloperOptionsView: View {
                 
                 VStack(alignment: .leading, spacing: 8) {
                     Text("PROVISIONING PROFILES")
-                        .font(.system(size: 13, weight: .semibold))
-                        .foregroundColor(.secondary)
+                        .font(.system(size: 13, weight: .bold))
+                        .foregroundColor(.primary)
                         .padding(.horizontal, 16)
 
                     VStack(spacing: 0) {
@@ -560,7 +560,7 @@ struct DeveloperOptionsView: View {
                                     .font(.system(size: 18, weight: .semibold))
                                     .foregroundColor(.primary)
                                 Text("Dump Provisioning Profiles")
-                                    .font(.system(size: 17, weight: .bold))
+                                    .font(.system(size: 17, weight: .regular))
                                     .foregroundColor(.primary)
                                 Spacer()
                                 if isDumpingProfiles {
@@ -579,8 +579,8 @@ struct DeveloperOptionsView: View {
 
                 VStack(alignment: .leading, spacing: 8) {
                     Text("ONBOARDING")
-                        .font(.system(size: 13, weight: .semibold))
-                        .foregroundColor(.secondary)
+                        .font(.system(size: 13, weight: .bold))
+                        .foregroundColor(.primary)
                         .padding(.horizontal, 16)
 
                     VStack(spacing: 0) {
@@ -590,7 +590,7 @@ struct DeveloperOptionsView: View {
                                     .font(.system(size: 18, weight: .semibold))
                                     .foregroundColor(.primary)
                                 Text("Replay Onboarding")
-                                    .font(.system(size: 17, weight: .bold))
+                                    .font(.system(size: 17, weight: .regular))
                                     .foregroundColor(.primary)
                                 Spacer()
                                 Image(systemName: "chevron.right")
@@ -621,7 +621,7 @@ struct DeveloperOptionsView: View {
                                     .font(.system(size: 18, weight: .semibold))
                                     .foregroundColor(.primary)
                                 Text("Reset Onboarding State")
-                                    .font(.system(size: 17, weight: .bold))
+                                    .font(.system(size: 17, weight: .regular))
                                     .foregroundColor(.primary)
                                 Spacer()
                             }
@@ -789,7 +789,7 @@ struct DeveloperOptionsView: View {
     private func toggleRow(title: String, isOn: Binding<Bool>) -> some View {
         HStack {
             Text(title)
-                .font(.system(size: 17, weight: .bold))
+                .font(.system(size: 17, weight: .regular))
                 .foregroundColor(.primary)
                 .fixedSize(horizontal: false, vertical: true)
             Spacer()

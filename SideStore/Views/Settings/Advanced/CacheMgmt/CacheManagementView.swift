@@ -153,7 +153,7 @@ struct CacheItemRow: View {
             VStack(alignment: .leading, spacing: 2) {
                 Text(item.name)
                     .font(.body)
-                    .fontWeight(.semibold)
+                    .fontWeight(.regular)
                     .lineLimit(1)
                 
                 if let bundleID = item.bundleIdentifier {

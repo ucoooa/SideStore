@@ -121,7 +121,7 @@ struct AppIDDetailView: View {
                                         .padding(.trailing, 8)
                                 }
                                 Text("Save Group Associations")
-                                    .fontWeight(.semibold)
+                                    .fontWeight(.regular)
                                 Spacer()
                             }
                         }

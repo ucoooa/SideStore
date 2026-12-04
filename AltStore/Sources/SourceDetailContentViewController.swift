@@ -17,15 +17,7 @@ extension SourceDetailContentViewController
 {
     private enum Section: Int
     {
-        case news
         case featuredApps
-        case about
-    }
-    
-    private enum ElementKind: String
-    {
-        case title
-        case button
     }
 }
 
@@ -34,9 +26,7 @@ class SourceDetailContentViewController: UICollectionViewController
     let source: Source
     
     private lazy var dataSource = self.makeDataSource()
-    private lazy var newsDataSource = self.makeNewsDataSource()
     private lazy var appsDataSource = self.makeAppsDataSource()
-    private lazy var aboutDataSource = self.makeAboutDataSource()
     
     override var collectionViewLayout: UICollectionViewCompositionalLayout {
         return self.collectionView.collectionViewLayout as! UICollectionViewCompositionalLayout
@@ -61,10 +51,6 @@ class SourceDetailContentViewController: UICollectionViewController
         
         let collectionViewLayout = self.makeLayout(source: self.source)
         self.collectionView.collectionViewLayout = collectionViewLayout
-        
-        self.collectionView.register(NewsCollectionViewCell.nib, forCellWithReuseIdentifier: "NewsCell")
-        self.collectionView.register(TitleCollectionReusableView.self, forSupplementaryViewOfKind: ElementKind.title.rawValue, withReuseIdentifier: ElementKind.title.rawValue)
-        self.collectionView.register(ButtonCollectionReusableView.self, forSupplementaryViewOfKind: ElementKind.button.rawValue, withReuseIdentifier: ElementKind.button.rawValue)
         
         self.dataSource.proxy = self
         self.collectionView.dataSource = self.dataSource
@@ -96,32 +82,8 @@ private extension SourceDetailContentViewController
                         
             switch section
             {
-            case .news:
-                guard !source.newsItems.isEmpty else { return nil }
-                
-                // Estimate height closer to actual NewsCollectionViewCell height to prevent collapsed cards.
-                let heightDimension: NSCollectionLayoutDimension = if #available(iOS 17, tvOS 17, *) {
-                    .uniformAcrossSiblings(estimate: 160) } else { .estimated(160)
-                }
-                let itemSize = NSCollectionLayoutSize(widthDimension: .fractionalWidth(1.0), heightDimension: heightDimension)
-                let item = NSCollectionLayoutItem(layoutSize: itemSize)
-                
-                let groupWidth = layoutEnvironment.container.contentSize.width - sectionInset * 2
-                let groupSize = NSCollectionLayoutSize(widthDimension: .absolute(groupWidth), heightDimension: heightDimension)
-                let group = NSCollectionLayoutGroup.horizontal(layoutSize: groupSize, subitems: [item])
-                
-                let buttonSize = NSCollectionLayoutSize(widthDimension: .estimated(60), heightDimension: .estimated(20))
-                let sectionFooter = NSCollectionLayoutBoundarySupplementaryItem(layoutSize: buttonSize, elementKind: ElementKind.button.rawValue, alignment: .bottomTrailing)
-                
-                let layoutSection = NSCollectionLayoutSection(group: group)
-                layoutSection.interGroupSpacing = 10
-                layoutSection.contentInsets = NSDirectionalEdgeInsets(top: 0, leading: sectionInset, bottom: 4, trailing: sectionInset)
-                layoutSection.orthogonalScrollingBehavior = .groupPagingCentered
-                layoutSection.boundarySupplementaryItems = [sectionFooter]
-                return layoutSection
-                
             case .featuredApps:
-                // Always show Featured Apps section, even if there are no apps.
+                // Always show the apps section, even if there are no apps.
                 // guard !source.effectiveFeaturedApps.isEmpty else { return nil }
                 
                 let itemSize = NSCollectionLayoutSize(widthDimension: .fractionalWidth(1.0), heightDimension: .absolute(88))
@@ -129,34 +91,10 @@ private extension SourceDetailContentViewController
                 
                 let group = NSCollectionLayoutGroup.vertical(layoutSize: itemSize, subitems: [item])
                 
-                let titleSize = NSCollectionLayoutSize(widthDimension: .estimated(75), heightDimension: .estimated(40))
-                let titleHeader = NSCollectionLayoutBoundarySupplementaryItem(layoutSize: titleSize, elementKind: ElementKind.title.rawValue, alignment: .topLeading)
-                
-                let buttonSize = NSCollectionLayoutSize(widthDimension: .estimated(60), heightDimension: .estimated(20))
-                let buttonHeader = NSCollectionLayoutBoundarySupplementaryItem(layoutSize: buttonSize, elementKind: ElementKind.button.rawValue, alignment: .bottomTrailing)
-                
                 let layoutSection = NSCollectionLayoutSection(group: group)
                 layoutSection.interGroupSpacing = 15
                 layoutSection.contentInsets = NSDirectionalEdgeInsets(top: 15 /* independent of sectionInset */, leading: sectionInset, bottom: 4, trailing: sectionInset)
                 layoutSection.orthogonalScrollingBehavior = .none
-                layoutSection.boundarySupplementaryItems = [titleHeader, buttonHeader]
-                return layoutSection
-                
-            case .about:
-                guard source.localizedDescription != nil else { return nil }
-                
-                let itemSize = NSCollectionLayoutSize(widthDimension: .fractionalWidth(1.0), heightDimension: .estimated(200))
-                let item = NSCollectionLayoutItem(layoutSize: itemSize)
-                
-                let group = NSCollectionLayoutGroup.vertical(layoutSize: itemSize, subitems: [item])
-                
-                let titleSize = NSCollectionLayoutSize(widthDimension: .fractionalWidth(1.0), heightDimension: .estimated(40))
-                let titleHeader = NSCollectionLayoutBoundarySupplementaryItem(layoutSize: titleSize, elementKind: ElementKind.title.rawValue, alignment: .topLeading)
-                
-                let layoutSection = NSCollectionLayoutSection(group: group)
-                layoutSection.contentInsets = NSDirectionalEdgeInsets(top: 15 /* independent of sectionInset */, leading: sectionInset, bottom: 0, trailing: sectionInset)
-                layoutSection.orthogonalScrollingBehavior = .none
-                layoutSection.boundarySupplementaryItems = [titleHeader]
                 return layoutSection
             }
         }, configuration: layoutConfig)
@@ -166,54 +104,15 @@ private extension SourceDetailContentViewController
     
     func makeDataSource() -> CompositeCollectionViewPrefetchingDataSource<NSManagedObject, UIImage>
     {
-        let dataSource = CompositeCollectionViewPrefetchingDataSource<NSManagedObject, UIImage>(dataSources: [self.newsDataSource, self.appsDataSource, self.aboutDataSource])
-        return dataSource
-    }
-    
-    func makeNewsDataSource() -> FetchedResultsCollectionViewDataSource<NewsItem>
-    {
-        let fetchRequest = NewsItem.sortedFetchRequest(for: self.source)
-        
-        let context = self.source.managedObjectContext ?? DatabaseManager.shared.viewContext
-        let dataSource = FetchedResultsCollectionViewDataSource(fetchRequest: fetchRequest, managedObjectContext: context)
-        dataSource.liveFetchLimit = 5
-        dataSource.cellIdentifierHandler = { _ in "NewsCell" }
-        dataSource.cellConfigurationHandler = { (cell, newsItem, indexPath) in
-            let cell = cell as! NewsCollectionViewCell
-            
-            // For some reason, setting cell.layoutMargins = .zero does not update cell.contentView.layoutMargins.
-            cell.layoutMargins = .zero
-            cell.contentView.layoutMargins = .zero
-            
-            cell.titleLabel.text = newsItem.title
-            cell.captionLabel.text = newsItem.caption
-            cell.contentBackgroundView.backgroundColor = newsItem.tintColor
-            
-            cell.imageView.image = nil
-            cell.imageView.isHidden = true
-            
-            cell.isAccessibilityElement = true
-            cell.accessibilityLabel = (cell.titleLabel.text ?? "") + ". " + (cell.captionLabel.text ?? "")
-            
-            if newsItem.storeApp != nil || newsItem.externalURL != nil
-            {
-                cell.accessibilityTraits.insert(.button)
-            }
-            else
-            {
-                cell.accessibilityTraits.remove(.button)
-            }
-        }
-        
+        let dataSource = CompositeCollectionViewPrefetchingDataSource<NSManagedObject, UIImage>(dataSources: [self.appsDataSource])
         return dataSource
     }
     
     func makeAppsDataSource() -> ArrayCollectionViewPrefetchingDataSource<StoreApp, UIImage>
     {
         let featuredApps = self.source.effectiveFeaturedApps
-        let limitedFeaturedApps = Array(featuredApps.prefix(5))
         
-        let dataSource = ArrayCollectionViewPrefetchingDataSource<StoreApp, UIImage>(items: limitedFeaturedApps)
+        let dataSource = ArrayCollectionViewPrefetchingDataSource<StoreApp, UIImage>(items: featuredApps)
         dataSource.cellIdentifierHandler = { _ in "AppCell" }
         dataSource.predicate = StoreApp.visibleAppsPredicateIncludingStoreApp
         dataSource.cellConfigurationHandler = { [weak self] (cell, storeApp, indexPath) in
@@ -250,88 +149,10 @@ private extension SourceDetailContentViewController
         
         return dataSource
     }
-    
-    func makeAboutDataSource() -> DynamicCollectionViewDataSource<NSManagedObject>
-    {
-        let dataSource = DynamicCollectionViewDataSource<NSManagedObject>()
-        dataSource.numberOfSectionsHandler = { 1 }
-        dataSource.numberOfItemsHandler = { [source] _ in source.localizedDescription == nil ? 0 : 1 }
-        dataSource.cellIdentifierHandler = { _ in "AboutCell" }
-        dataSource.dynamicCellConfigurationHandler = { [source] (cell, indexPath) in
-            let cell = cell as! TextViewCollectionViewCell
-            cell.contentView.layoutMargins = .zero // Fixes incorrect margins if not initially on screen.
-            cell.textView.text = source.localizedDescription
-            cell.textView.isCollapsed = false
-            cell.textView.backgroundColor = .altBackground
-        }
-        
-        return dataSource
-    }
-}
-
-private extension SourceDetailContentViewController
-{
-    @objc func viewAllNews()
-    {
-        self.performSegue(withIdentifier: "showAllNews", sender: nil)
-    }
-    
-    @objc func viewAllApps()
-    {
-        self.performSegue(withIdentifier: "showAllApps", sender: nil)
-    }
-    
-    @IBSegueAction
-    func makeNewsViewController(_ coder: NSCoder) -> UIViewController?
-    {
-        let newsViewController = NewsViewController(source: self.source, coder: coder)
-        return newsViewController
-    }
-    
-    @IBSegueAction
-    func makeBrowseViewController(_ coder: NSCoder) -> UIViewController?
-    {
-        let browseViewController = BrowseViewController(source: self.source, coder: coder)
-        return browseViewController
-    }
 }
 
 extension SourceDetailContentViewController
 {
-    override func collectionView(_ collectionView: UICollectionView, viewForSupplementaryElementOfKind kind: String, at indexPath: IndexPath) -> UICollectionReusableView
-    {
-        let supplementaryView = collectionView.dequeueReusableSupplementaryView(ofKind: kind, withReuseIdentifier: kind, for: indexPath)
-        
-        let section = Section(rawValue: indexPath.section)!
-        let kind = ElementKind(rawValue: kind)!
-        switch (section, kind)
-        {
-        case (.news, _):
-            let buttonView = supplementaryView as! ButtonCollectionReusableView
-            buttonView.button.setTitle(NSLocalizedString("View All", comment: ""), for: .normal)
-            
-            buttonView.button.removeTarget(self, action: nil, for: .primaryActionTriggered)
-            buttonView.button.addTarget(self, action: #selector(SourceDetailContentViewController.viewAllNews), for: .primaryActionTriggered)
-            
-        case (.featuredApps, .title):
-            let titleView = supplementaryView as! TitleCollectionReusableView
-            titleView.label.text = NSLocalizedString("Featured Apps", comment: "")
-            
-        case (.featuredApps, .button):
-            let buttonView = supplementaryView as! ButtonCollectionReusableView
-            buttonView.button.setTitle(NSLocalizedString("View All Apps", comment: ""), for: .normal)
-            
-            buttonView.button.removeTarget(self, action: nil, for: .primaryActionTriggered)
-            buttonView.button.addTarget(self, action: #selector(SourceDetailContentViewController.viewAllApps), for: .primaryActionTriggered)
-            
-        case (.about, _):
-            let titleView = supplementaryView as! TitleCollectionReusableView
-            titleView.label.text = NSLocalizedString("About", comment: "")
-        }
-        
-        return supplementaryView
-    }
-    
     override func collectionView(_ collectionView: UICollectionView, didSelectItemAt indexPath: IndexPath)
     {
         let section = Section(rawValue: indexPath.section)!
@@ -339,17 +160,6 @@ extension SourceDetailContentViewController
         
         switch (section, item)
         {
-        case (.news, let newsItem as NewsItem):
-            if let externalURL = newsItem.externalURL
-            {
-                self.openWebURL(externalURL, preferredTintColor: newsItem.tintColor)
-            }
-            else if let storeApp = newsItem.storeApp
-            {
-                let appViewController = AppViewController.makeAppViewController(app: storeApp)
-                self.navigationController?.pushViewController(appViewController, animated: true)
-            }
-            
         case (.featuredApps, let storeApp as StoreApp):
             let appViewController = AppViewController.makeAppViewController(app: storeApp)
             self.navigationController?.pushViewController(appViewController, animated: true)

@@ -197,7 +197,7 @@ struct AppGroupsListView: View {
                                 Spacer()
                                 Image(systemName: "trash")
                                 Text("Remove App Group")
-                                    .fontWeight(.semibold)
+                                    .fontWeight(.regular)
                                 Spacer()
                             }
                         }

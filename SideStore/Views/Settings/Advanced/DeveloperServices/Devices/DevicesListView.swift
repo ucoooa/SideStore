@@ -314,7 +314,7 @@ struct DevicesListView: View {
                                     Spacer()
                                     Image(systemName: "slash.circle")
                                     Text("Disable Device")
-                                        .fontWeight(.semibold)
+                                        .fontWeight(.regular)
                                     Spacer()
                                 }
                                 .foregroundColor(.orange)
@@ -328,7 +328,7 @@ struct DevicesListView: View {
                                 Spacer()
                                 Image(systemName: "trash")
                                 Text("Delete Device")
-                                    .fontWeight(.semibold)
+                                    .fontWeight(.regular)
                                 Spacer()
                             }
                         }

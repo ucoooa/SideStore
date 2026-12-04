@@ -308,7 +308,7 @@ struct ConnectionDetailsCard: View {
                                 .foregroundColor(.secondary)
                             Text(value)
                                 .font(.subheadline)
-                                .fontWeight(.semibold)
+                                .fontWeight(.regular)
                                 .lineLimit(1)
                         }
                         .padding(.vertical, 12)

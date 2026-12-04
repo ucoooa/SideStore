@@ -22,8 +22,8 @@ struct ExperimentalFeaturesView: View {
                 // Section 1: STANDALONE FEATURES
                 VStack(alignment: .leading, spacing: 8) {
                     Text("STANDALONE FEATURES")
-                        .font(.system(size: 13, weight: .semibold))
-                        .foregroundColor(.secondary)
+                        .font(.system(size: 13, weight: .bold))
+                        .foregroundColor(.primary)
                         .padding(.horizontal, 16)
                     
                     VStack(spacing: 0) {
@@ -31,7 +31,7 @@ struct ExperimentalFeaturesView: View {
                             NavigationLink(destination: WirelessPairView()) {
                                 HStack {
                                     Text("Wireless Pairing")
-                                        .font(.system(size: 17, weight: .bold))
+                                        .font(.system(size: 17, weight: .regular))
                                         .foregroundColor(.primary)
                                     Spacer()
                                     Image(systemName: "chevron.right")
@@ -48,7 +48,7 @@ struct ExperimentalFeaturesView: View {
                         NavigationLink(destination: CacheManagementView()) {
                             HStack {
                                 Text("Cache Management")
-                                    .font(.system(size: 17, weight: .bold))
+                                    .font(.system(size: 17, weight: .regular))
                                     .foregroundColor(.primary)
                                 Spacer()
                                 Image(systemName: "chevron.right")
@@ -66,8 +66,8 @@ struct ExperimentalFeaturesView: View {
                 // Section 2: MINIMUXER
                 VStack(alignment: .leading, spacing: 8) {
                     Text("MINIMUXER")
-                        .font(.system(size: 13, weight: .semibold))
-                        .foregroundColor(.secondary)
+                        .font(.system(size: 13, weight: .bold))
+                        .foregroundColor(.primary)
                         .padding(.horizontal, 16)
                     
                     VStack(spacing: 0) {
@@ -97,7 +97,7 @@ struct ExperimentalFeaturesView: View {
     private func toggleRow(title: String, isOn: Binding<Bool>) -> some View {
         HStack {
             Text(title)
-                .font(.system(size: 17, weight: .bold))
+                .font(.system(size: 17, weight: .regular))
                 .foregroundColor(.primary)
                 .fixedSize(horizontal: false, vertical: true)
             Spacer()

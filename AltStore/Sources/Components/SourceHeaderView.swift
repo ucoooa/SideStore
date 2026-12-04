@@ -98,14 +98,11 @@ class SourceHeaderView: NibView
     
     func fittedHeight(forWidth width: CGFloat) -> CGFloat
     {
-        if self.websiteContentView.isHidden
-        {
-            return 96
-        }
-        else
-        {
-            return 160
-        }
+        // Measure the height Auto Layout needs for the current content at the target width,
+        // so the header grows when the subtitle (now including the source description) wraps to more lines.
+        // Fall back to the old fixed heights if measurement ever returns something unreasonably small.
+        let height = self.systemLayoutSizeFitting(CGSize(width: width, height: UIView.layoutFittingCompressedSize.height)).height
+        return max(height, self.websiteContentView.isHidden ? 96 : 160)
     }
 }
 
@@ -114,7 +111,18 @@ extension SourceHeaderView
     func configure(for source: Source)
     {
         self.titleLabel.text = source.name
-        self.subtitleLabel.text = source.subtitle
+        
+        // Show the source description right under the subtitle, so the About section is no longer needed.
+        var subtitleParts: [String] = []
+        if let subtitle = source.subtitle, !subtitle.isEmpty
+        {
+            subtitleParts.append(subtitle)
+        }
+        if let description = source.localizedDescription, !description.isEmpty
+        {
+            subtitleParts.append(description)
+        }
+        self.subtitleLabel.text = subtitleParts.isEmpty ? nil : subtitleParts.joined(separator: "\n")
         
         self.websiteImageView.tintColor = source.effectiveTintColor
         

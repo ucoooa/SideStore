@@ -900,7 +900,7 @@ struct ServiceDetailView: View {
             }
             
             // Connection Info (Hostname, Addresses, Port, Type, Domain)
-            Section(header: Text("Connection")) {
+            Section(header: Text("Connection").font(.system(size: 13, weight: .bold)).foregroundColor(.primary)) {
                 DetailRow(label: "Hostname", value: resolved.hostname, onCopy: copyWithFeedback)
                 
                 if !viewModel.resolvedAddressItems.isEmpty {
@@ -916,7 +916,7 @@ struct ServiceDetailView: View {
             
             // Interfaces
             if !service.interfaces.isEmpty {
-                Section(header: Text("Discovered Interfaces (\(service.interfaces.count))")) {
+                Section(header: Text("Discovered Interfaces (\(service.interfaces.count))").font(.system(size: 13, weight: .bold)).foregroundColor(.primary)) {
                     ForEach(service.interfaces, id: \.index) { iface in
                         HStack {
                             Image(systemName: iconForInterfaceType(iface.type))
@@ -952,7 +952,7 @@ struct ServiceDetailView: View {
             let osRecord = resolved.txtRecords.first(where: { $0.key.lowercased() == "osvers" || $0.key.lowercased() == "os" })?.value
             
             if decodedModel != nil || osRecord != nil {
-                Section(header: Text("Device Info")) {
+                Section(header: Text("Device Info").font(.system(size: 13, weight: .bold)).foregroundColor(.primary)) {
                     if let model = decodedModel {
                         DetailRow(label: "Model", value: "\(model) (\(modelRecord ?? ""))", onCopy: copyWithFeedback)
                     }
@@ -964,7 +964,7 @@ struct ServiceDetailView: View {
             
             // TXT Records
             if !resolved.txtRecords.isEmpty {
-                Section(header: Text("TXT Record (\(resolved.txtRecords.count))")) {
+                Section(header: Text("TXT Record (\(resolved.txtRecords.count))").font(.system(size: 13, weight: .bold)).foregroundColor(.primary)) {
                     ForEach(resolved.txtRecords, id: \.key) { record in
                         VStack(alignment: .leading, spacing: 4) {
                             Text(record.key)
@@ -1125,7 +1125,7 @@ private struct DetailRow: View {
                     .foregroundColor(.secondary)
                 if let tag = tag, !tag.isEmpty {
                     Text(tag)
-                        .font(.system(size: 10, weight: .semibold, design: .monospaced))
+                        .font(.system(size: 10, weight: .regular, design: .monospaced))
                         .foregroundColor(.secondary)
                         .padding(.horizontal, 6)
                         .padding(.vertical, 1)

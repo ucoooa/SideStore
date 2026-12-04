@@ -537,7 +537,7 @@ struct AnisetteDataView: View {
                                         HStack {
                                             Spacer()
                                             Label("Save as Overrides", systemImage: "square.and.arrow.down.on.square")
-                                                .font(.system(size: 15, weight: .bold))
+                                                .font(.system(size: 15, weight: .regular))
                                                 .foregroundColor(.primary)
                                             Spacer()
                                         }
@@ -551,7 +551,7 @@ struct AnisetteDataView: View {
                             } label: {
                                 HStack {
                                     Label("Remote Server Sync", systemImage: "network")
-                                        .font(.system(size: 16, weight: .bold))
+                                        .font(.system(size: 16, weight: .regular))
                                         .foregroundColor(.primary)
                                     Spacer()
                                     SwiftUI.Button {
@@ -607,7 +607,7 @@ struct AnisetteDataView: View {
                         } label: {
                             HStack {
                                 Label("Import Config JSON", systemImage: "square.and.arrow.down")
-                                    .font(.system(size: 16, weight: .bold))
+                                    .font(.system(size: 16, weight: .regular))
                                     .foregroundColor(.primary)
                                 Spacer()
                                 Image(systemName: "chevron.right")
@@ -629,7 +629,7 @@ struct AnisetteDataView: View {
                         } label: {
                             HStack {
                                 Label("Export Config JSON", systemImage: "square.and.arrow.up")
-                                    .font(.system(size: 16, weight: .bold))
+                                    .font(.system(size: 16, weight: .regular))
                                     .foregroundColor(.primary)
                                 Spacer()
                                 Image(systemName: "chevron.right")
@@ -647,7 +647,7 @@ struct AnisetteDataView: View {
                         } label: {
                             HStack {
                                 Label("Reset to Defaults", systemImage: "arrow.circlepath")
-                                    .font(.system(size: 16, weight: .bold))
+                                    .font(.system(size: 16, weight: .regular))
                                     .foregroundColor(.red)
                                 Spacer()
                             }
@@ -718,8 +718,8 @@ struct AnisetteDataView: View {
     
     private func sectionHeader(_ title: String) -> some View {
         Text(title)
-            .font(.system(size: 13, weight: .semibold))
-            .foregroundColor(.secondary)
+            .font(.system(size: 13, weight: .bold))
+            .foregroundColor(.primary)
             .padding(.horizontal, 16)
     }
     
@@ -734,7 +734,7 @@ struct AnisetteDataView: View {
         VStack(alignment: .leading, spacing: 6) {
             HStack {
                 Text(title)
-                    .font(.system(size: 15, weight: .bold))
+                    .font(.system(size: 15, weight: .regular))
                     .foregroundColor(.primary)
                 Spacer()
                 Text(headerKey)
@@ -779,7 +779,7 @@ struct AnisetteDataView: View {
             VStack(alignment: .leading, spacing: 3) {
                 HStack {
                     Text(title)
-                        .font(.system(size: 15, weight: .bold))
+                        .font(.system(size: 15, weight: .regular))
                         .foregroundColor(.primary)
                     Spacer()
                     Text(headerKey)

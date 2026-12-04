@@ -80,7 +80,7 @@ class RevokeCertificatesAlertViewController: UIViewController {
             let titleLabel = UILabel()
             let certName = cert.machineName ?? cert.name
             titleLabel.text = "\(index + 1). \(certName)"
-            titleLabel.font = .systemFont(ofSize: 13, weight: .semibold)
+            titleLabel.font = .systemFont(ofSize: 13, weight: .regular)
             titleLabel.textColor = .label
             titleLabel.numberOfLines = 1
 

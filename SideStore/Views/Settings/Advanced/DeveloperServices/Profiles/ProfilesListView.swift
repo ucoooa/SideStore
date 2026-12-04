@@ -83,7 +83,7 @@ struct ProfilesListView: View {
                             Spacer()
                             Image(systemName: "trash")
                             Text("Delete All Profiles on Portal")
-                                .fontWeight(.semibold)
+                                .fontWeight(.regular)
                             Spacer()
                         }
                     }

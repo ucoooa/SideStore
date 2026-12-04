@@ -60,8 +60,8 @@ struct OperationsLoggingControlView: View {
                 // Standalone Steps
                 VStack(alignment: .leading, spacing: 8) {
                     Text("STANDALONE STEPS")
-                        .font(.system(size: 13, weight: .semibold))
-                        .foregroundColor(.secondary)
+                        .font(.system(size: 13, weight: .bold))
+                        .foregroundColor(.primary)
                         .padding(.horizontal, 16)
                     
                     VStack(spacing: 0) {
@@ -79,8 +79,8 @@ struct OperationsLoggingControlView: View {
                 // Pipeline Steps
                 VStack(alignment: .leading, spacing: 8) {
                     Text("PIPELINE STEPS")
-                        .font(.system(size: 13, weight: .semibold))
-                        .foregroundColor(.secondary)
+                        .font(.system(size: 13, weight: .bold))
+                        .foregroundColor(.primary)
                         .padding(.horizontal, 16)
                     
                     VStack(spacing: 0) {
@@ -109,7 +109,7 @@ struct OperationsLoggingControlView: View {
     private func stepToggle(_ title: String, step: some OperationStep) -> some View {
         HStack {
             Text(title)
-                .font(.system(size: 17, weight: .bold))
+                .font(.system(size: 17, weight: .regular))
                 .foregroundColor(.primary)
                 .fixedSize(horizontal: false, vertical: true)
             Spacer()

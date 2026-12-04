@@ -95,8 +95,8 @@ struct PairingFileManagementView: View {
     private var activeProtocolSection: some View {
         VStack(alignment: .leading, spacing: 8) {
             Text("ACTIVE PROTOCOL")
-                .font(.system(size: 13, weight: .semibold))
-                .foregroundColor(.secondary)
+                .font(.system(size: 13, weight: .bold))
+                .foregroundColor(.primary)
                 .padding(.horizontal, 4)
 
             VStack(spacing: 0) {
@@ -114,8 +114,8 @@ struct PairingFileManagementView: View {
                             .shadow(color: ledColor(for: viewModel.activeProtocol).opacity(0.8), radius: 3)
 
                         Text(activeProtocolTagText(for: viewModel.activeProtocol))
-                            .font(.system(size: 13, weight: .semibold, design: .monospaced))
-                            .foregroundColor(.primary)
+                            .font(.system(size: 13, weight: .regular, design: .monospaced))
+                            .foregroundColor(.secondary)
                     }
                     .padding(.horizontal, 10)
                     .padding(.vertical, 5)
@@ -142,8 +142,8 @@ struct PairingFileManagementView: View {
                             .shadow(color: (viewModel.preferredProtocol != nil ? ledColor(for: viewModel.preferredProtocol!) : Color.gray).opacity(0.8), radius: 3)
 
                         Text(viewModel.preferredProtocol != nil ? activeProtocolTagText(for: viewModel.preferredProtocol!) : "None")
-                            .font(.system(size: 13, weight: .semibold, design: .monospaced))
-                            .foregroundColor(.primary)
+                            .font(.system(size: 13, weight: .regular, design: .monospaced))
+                            .foregroundColor(.secondary)
                     }
                     .padding(.horizontal, 10)
                     .padding(.vertical, 5)
@@ -169,8 +169,8 @@ struct PairingFileManagementView: View {
     private var pairingFilesSection: some View {
         VStack(alignment: .leading, spacing: 8) {
             Text("PAIRING FILES")
-                .font(.system(size: 13, weight: .semibold))
-                .foregroundColor(.secondary)
+                .font(.system(size: 13, weight: .bold))
+                .foregroundColor(.primary)
                 .padding(.horizontal, 4)
 
             VStack(spacing: 12) {
@@ -324,7 +324,7 @@ struct PairingFileManagementView: View {
                 .foregroundColor(proto == .rppairing ? .cyan : .green)
 
             Text(proto == .rppairing ? "Remote Pairing File" : "Lockdown Pairing File")
-                .font(.system(size: 16, weight: .bold))
+                .font(.system(size: 16, weight: .regular))
                 .foregroundColor(.primary)
 
             Spacer()
@@ -362,7 +362,7 @@ struct PairingFileManagementView: View {
                 .foregroundColor(.primary)
 
             Text(proto == .rppairing ? "Remote Pairing File" : "Lockdown Pairing File")
-                .font(.system(size: 16, weight: .bold))
+                .font(.system(size: 16, weight: .regular))
                 .foregroundColor(.primary)
 
             Spacer()
@@ -396,8 +396,8 @@ struct PairingFileManagementView: View {
                     .foregroundColor(.secondary)
                 Spacer()
                 Text(displayValue)
-                    .font(.system(size: 13, weight: .medium, design: isRevealed ? .monospaced : .default))
-                    .foregroundColor(.primary)
+                    .font(.system(size: 13, weight: .regular, design: isRevealed ? .monospaced : .default))
+                    .foregroundColor(.secondary)
             }
             .padding(.horizontal, 16)
             .frame(height: 40)
@@ -412,8 +412,8 @@ struct PairingFileManagementView: View {
                 .foregroundColor(.secondary)
             Spacer()
             Text(value)
-                .font(.system(size: 13, weight: .medium, design: isMonospaced ? .monospaced : .default))
-                .foregroundColor(.primary)
+                .font(.system(size: 13, weight: .regular, design: isMonospaced ? .monospaced : .default))
+                .foregroundColor(.secondary)
                 .lineLimit(1)
                 .minimumScaleFactor(0.8)
         }
@@ -439,8 +439,8 @@ struct PairingFileManagementView: View {
                             .shadow(color: ledColor(for: proto).opacity(0.8), radius: 3)
 
                         Text("Active")
-                            .font(.system(size: 13, weight: .semibold, design: .monospaced))
-                            .foregroundColor(.primary)
+                            .font(.system(size: 13, weight: .regular, design: .monospaced))
+                            .foregroundColor(.secondary)
                     }
                     .padding(.horizontal, 10)
                     .padding(.vertical, 5)
@@ -455,8 +455,8 @@ struct PairingFileManagementView: View {
                             .shadow(color: Color.yellow.opacity(0.8), radius: 3)
 
                         Text("Preferred")
-                            .font(.system(size: 13, weight: .semibold, design: .monospaced))
-                            .foregroundColor(.primary)
+                            .font(.system(size: 13, weight: .regular, design: .monospaced))
+                            .foregroundColor(.secondary)
                     }
                     .padding(.horizontal, 10)
                     .padding(.vertical, 5)
@@ -471,8 +471,8 @@ struct PairingFileManagementView: View {
     private var pairingMethodsSection: some View {
         VStack(alignment: .leading, spacing: 8) {
             Text("PAIRING METHODS")
-                .font(.system(size: 13, weight: .semibold))
-                .foregroundColor(.secondary)
+                .font(.system(size: 13, weight: .bold))
+                .foregroundColor(.primary)
                 .padding(.horizontal, 4)
 
             VStack(spacing: 0) {
@@ -482,7 +482,7 @@ struct PairingFileManagementView: View {
                             .font(.system(size: 18, weight: .semibold))
                             .foregroundColor(.primary)
                         Text("Wireless Pairing")
-                            .font(.system(size: 17, weight: .bold))
+                            .font(.system(size: 17, weight: .regular))
                             .foregroundColor(.primary)
                         Spacer()
                         Image(systemName: "chevron.right")
@@ -501,8 +501,8 @@ struct PairingFileManagementView: View {
     private var managementSection: some View {
         VStack(alignment: .leading, spacing: 8) {
             Text("MANAGEMENT")
-                .font(.system(size: 13, weight: .semibold))
-                .foregroundColor(.secondary)
+                .font(.system(size: 13, weight: .bold))
+                .foregroundColor(.primary)
                 .padding(.horizontal, 4)
 
             VStack(spacing: 0) {
@@ -514,7 +514,7 @@ struct PairingFileManagementView: View {
                             .font(.system(size: 18, weight: .semibold))
                             .foregroundColor(.red)
                         Text("Reset Pairing Files")
-                            .font(.system(size: 17, weight: .bold))
+                            .font(.system(size: 17, weight: .regular))
                             .foregroundColor(.red)
                         Spacer()
                     }

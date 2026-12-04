@@ -132,8 +132,8 @@ struct PairingFileDetailView: View {
     private var fileInfoSection: some View {
         VStack(alignment: .leading, spacing: 8) {
             Text("FILE INFORMATION")
-                .font(.system(size: 13, weight: .semibold))
-                .foregroundColor(.secondary)
+                .font(.system(size: 13, weight: .bold))
+                .foregroundColor(.primary)
                 .padding(.horizontal, 4)
 
             VStack(spacing: 0) {
@@ -164,8 +164,8 @@ struct PairingFileDetailView: View {
         VStack(alignment: .leading, spacing: 8) {
             HStack {
                 Text(isEditing ? "EDIT RAW XML" : "RAW XML CONTENT")
-                    .font(.system(size: 13, weight: .semibold))
-                    .foregroundColor(.secondary)
+                    .font(.system(size: 13, weight: .bold))
+                    .foregroundColor(.primary)
                 Spacer()
                 let displayed = isEditing ? editedContent : rawContent
                 if !displayed.isEmpty {
@@ -213,7 +213,7 @@ struct PairingFileDetailView: View {
                 .foregroundColor(.secondary)
             Spacer()
             Text(value)
-                .font(.system(size: 15, weight: .medium))
+                .font(.system(size: 15, weight: .regular))
                 .foregroundColor(valueColor)
         }
         .padding(.horizontal, 16)

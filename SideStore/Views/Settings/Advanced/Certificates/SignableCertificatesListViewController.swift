@@ -99,7 +99,7 @@ struct SignableCertificateRowView: View {
                 if let status = statusText {
                     (
                         Text("Status: ").font(.system(size: 10))
-                        + Text(status).font(.system(size: 10, weight: .bold))
+                        + Text(status).font(.system(size: 10))
                     )
                     .foregroundColor(isAppCert ? .green : .cyan)
                 }

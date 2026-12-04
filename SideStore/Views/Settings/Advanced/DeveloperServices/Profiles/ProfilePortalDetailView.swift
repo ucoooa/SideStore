@@ -241,7 +241,7 @@ struct ProfilePortalDetailView: View {
                             } else {
                                 Image(systemName: "arrow.triangle.2.circlepath")
                                 Text("Save Changes (Regenerate Profile)")
-                                    .fontWeight(.bold)
+                                    .fontWeight(.regular)
                             }
                             Spacer()
                         }
@@ -271,7 +271,7 @@ struct ProfilePortalDetailView: View {
                         } else {
                             Image(systemName: "arrow.down.doc")
                             Text("Download Profile (.mobileprovision)")
-                                .fontWeight(.semibold)
+                                .fontWeight(.regular)
                         }
                         Spacer()
                     }
@@ -287,7 +287,7 @@ struct ProfilePortalDetailView: View {
                         Spacer()
                         Image(systemName: "trash")
                         Text("Delete Profile from Portal")
-                            .fontWeight(.semibold)
+                            .fontWeight(.regular)
                         Spacer()
                     }
                 }

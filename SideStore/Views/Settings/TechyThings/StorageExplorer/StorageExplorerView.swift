@@ -40,7 +40,7 @@ public struct StorageExplorerView: View {
     public var body: some View {
         List {
             Section(
-                header: Text("App Storage Containers"),
+                header: Text("App Storage Containers").font(.system(size: 13, weight: .bold)).foregroundColor(.primary),
                 footer: StorageExplorerFooterView(
                     appStorageUsedString: appStorageUsedString.isEmpty ? "Calculating..." : appStorageUsedString,
                     freeHardwareSpaceString: freeHardwareSpaceString,
@@ -245,7 +245,7 @@ private struct StorageLocationRowView: View {
             
             VStack(alignment: .leading, spacing: 2) {
                 Text(location.name)
-                    .font(.headline)
+                    .font(.system(size: 17, weight: .regular))
                 Text(location.subtitle)
                     .font(.caption)
                     .foregroundColor(.secondary)

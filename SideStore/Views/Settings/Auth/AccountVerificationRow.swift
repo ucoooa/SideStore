@@ -44,7 +44,7 @@ final class AccountVerificationRow: InsetGroupTableViewCell {
         self.layoutMargins = UIEdgeInsets(top: 8, left: 30, bottom: 8, right: 30)
         
         self.titleLabel.translatesAutoresizingMaskIntoConstraints = false
-        self.titleLabel.font = UIFont.systemFont(ofSize: 16, weight: .semibold)
+        self.titleLabel.font = UIFont.systemFont(ofSize: 16, weight: .regular)
         
         self.subtitleLabel.translatesAutoresizingMaskIntoConstraints = false
         self.subtitleLabel.font = UIFont.systemFont(ofSize: 13, weight: .regular)

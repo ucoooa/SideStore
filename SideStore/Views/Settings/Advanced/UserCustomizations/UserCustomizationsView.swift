@@ -83,14 +83,14 @@ struct UserCustomizationsView: View {
                 // Section 0: APPEARANCE & THEMES
                 VStack(alignment: .leading, spacing: 8) {
                     Text("APPEARANCE & THEMES")
-                        .font(.system(size: 13, weight: .semibold))
-                        .foregroundColor(.secondary)
+                        .font(.system(size: 13, weight: .bold))
+                        .foregroundColor(.primary)
                         .padding(.horizontal, 16)
                     
                     NavigationLink(destination: ThemePickerView()) {
                         HStack {
                             Text("Theme Manager")
-                                .font(.system(size: 17, weight: .bold))
+                                .font(.system(size: 17, weight: .regular))
                                 .foregroundColor(.primary)
                             Spacer()
                             HStack(spacing: 6) {
@@ -112,8 +112,8 @@ struct UserCustomizationsView: View {
                 // Section 1: ANISETTE
                 VStack(alignment: .leading, spacing: 8) {
                     Text("ANISETTE")
-                        .font(.system(size: 13, weight: .semibold))
-                        .foregroundColor(.secondary)
+                        .font(.system(size: 13, weight: .bold))
+                        .foregroundColor(.primary)
                         .padding(.horizontal, 16)
                     
                     VStack(spacing: 0) {
@@ -134,7 +134,7 @@ struct UserCustomizationsView: View {
                         NavigationLink(destination: AnisetteDataView()) {
                             HStack {
                                 Text("Anisette Client Configuration")
-                                    .font(.system(size: 17, weight: .bold))
+                                    .font(.system(size: 17, weight: .regular))
                                     .foregroundColor(.primary)
                                 Spacer()
                                 Image(systemName: "chevron.right")
@@ -153,7 +153,7 @@ struct UserCustomizationsView: View {
                             HStack {
                                 VStack(alignment: .leading, spacing: 2) {
                                     Text("Reset adi.pb")
-                                        .font(.system(size: 17, weight: .bold))
+                                        .font(.system(size: 17, weight: .regular))
                                         .foregroundColor(.red)
                                     Text("Clear local Anisette provisioning data from Keychain")
                                         .font(.system(size: 12, weight: .regular))
@@ -176,15 +176,15 @@ struct UserCustomizationsView: View {
                 // Section: SIDESIGN
                 VStack(alignment: .leading, spacing: 8) {
                     Text("SIDESIGN")
-                        .font(.system(size: 13, weight: .semibold))
-                        .foregroundColor(.secondary)
+                        .font(.system(size: 13, weight: .bold))
+                        .foregroundColor(.primary)
                         .padding(.horizontal, 16)
                     
                     VStack(spacing: 0) {
                         NavigationLink(destination: SideSignConfigurationView()) {
                             HStack {
                                 Text("SideSign Client Configuration")
-                                    .font(.system(size: 17, weight: .bold))
+                                    .font(.system(size: 17, weight: .regular))
                                     .foregroundColor(.primary)
                                 Spacer()
                                 Image(systemName: "chevron.right")
@@ -205,8 +205,8 @@ struct UserCustomizationsView: View {
                 // Section 2: APP VERIFICATION
                 VStack(alignment: .leading, spacing: 8) {
                     Text("APP VERIFICATION")
-                        .font(.system(size: 13, weight: .semibold))
-                        .foregroundColor(.secondary)
+                        .font(.system(size: 13, weight: .bold))
+                        .foregroundColor(.primary)
                         .padding(.horizontal, 16)
                     
                     VStack(spacing: 0) {
@@ -289,15 +289,15 @@ struct UserCustomizationsView: View {
                 // Section 3: EMPROXY & WIREGUARD
                 VStack(alignment: .leading, spacing: 8) {
                     Text("EMPROXY & WIREGUARD")
-                        .font(.system(size: 13, weight: .semibold))
-                        .foregroundColor(.secondary)
+                        .font(.system(size: 13, weight: .bold))
+                        .foregroundColor(.primary)
                         .padding(.horizontal, 16)
                     
                     VStack(spacing: 0) {
                         HStack {
                             VStack(alignment: .leading, spacing: 2) {
                                 Text("Export WireGuard Config")
-                                    .font(.system(size: 17, weight: .bold))
+                                    .font(.system(size: 17, weight: .regular))
                                     .foregroundColor(.primary)
                                     .multilineTextAlignment(.leading)
                                     .fixedSize(horizontal: false, vertical: true)
@@ -343,8 +343,8 @@ struct UserCustomizationsView: View {
                 // Section 5: MINIMUXER BACKEND
                 VStack(alignment: .leading, spacing: 8) {
                     Text("MINIMUXER BACKEND")
-                        .font(.system(size: 13, weight: .semibold))
-                        .foregroundColor(.secondary)
+                        .font(.system(size: 13, weight: .bold))
+                        .foregroundColor(.primary)
                         .padding(.horizontal, 16)
                     
                     VStack(spacing: 0) {
@@ -361,7 +361,7 @@ struct UserCustomizationsView: View {
                             }) {
                                 HStack {
                                     Text(backend.rawValue)
-                                        .font(.system(size: 17, weight: .bold))
+                                        .font(.system(size: 17, weight: .regular))
                                         .foregroundColor(.primary)
                                     Spacer()
                                     if selectedBackend == backend {
@@ -385,8 +385,8 @@ struct UserCustomizationsView: View {
                 // Section 6: BACKGROUND SERVICE
                 VStack(alignment: .leading, spacing: 8) {
                     Text("BACKGROUND SERVICE")
-                        .font(.system(size: 13, weight: .semibold))
-                        .foregroundColor(.secondary)
+                        .font(.system(size: 13, weight: .bold))
+                        .foregroundColor(.primary)
                         .padding(.horizontal, 16)
                     
                     VStack(spacing: 0) {
@@ -408,7 +408,7 @@ struct UserCustomizationsView: View {
                                 HStack {
                                     VStack(alignment: .leading, spacing: 3) {
                                         Text(mode.displayName)
-                                            .font(.system(size: 17, weight: .bold))
+                                            .font(.system(size: 17, weight: .regular))
                                             .foregroundColor(isBackgroundServiceEnabled ? .primary : .secondary)
                                         Text(mode.subtitle)
                                             .font(.system(size: 13))
@@ -535,7 +535,7 @@ struct UserCustomizationsView: View {
         HStack {
             VStack(alignment: .leading, spacing: 2) {
                 Text(title)
-                    .font(.system(size: 17, weight: .bold))
+                    .font(.system(size: 17, weight: .regular))
                     .foregroundColor(.primary)
                     .fixedSize(horizontal: false, vertical: true)
                 if let subtitle = subtitle {
@@ -567,7 +567,7 @@ struct UserCustomizationsView: View {
             VStack(alignment: .leading, spacing: 6) {
                 VStack(alignment: .leading, spacing: 2) {
                     Text(title)
-                        .font(.system(size: 17, weight: .bold))
+                        .font(.system(size: 17, weight: .regular))
                         .foregroundColor(.primary)
                         .fixedSize(horizontal: false, vertical: true)
                     if let subtitle = subtitle {
@@ -598,8 +598,8 @@ struct UserCustomizationsView: View {
     private var cellularRefreshShortcutsSection: some View {
         VStack(alignment: .leading, spacing: 8) {
             Text("CELLULAR REFRESH")
-                .font(.system(size: 13, weight: .semibold))
-                .foregroundColor(.secondary)
+                .font(.system(size: 13, weight: .bold))
+                .foregroundColor(.primary)
                 .padding(.horizontal, 16)
 
             VStack(spacing: 0) {
@@ -663,7 +663,7 @@ struct UserCustomizationsView: View {
                     HStack {
                         Spacer()
                         Text("Reset to Defaults")
-                            .font(.system(size: 15, weight: .semibold))
+                            .font(.system(size: 15, weight: .regular))
                             .foregroundColor(.red)
                         Spacer()
                     }
@@ -781,8 +781,8 @@ struct UserCustomizationsView: View {
     private var generalSection: some View {
         VStack(alignment: .leading, spacing: 8) {
             Text("GENERAL")
-                .font(.system(size: 13, weight: .semibold))
-                .foregroundColor(.secondary)
+                .font(.system(size: 13, weight: .bold))
+                .foregroundColor(.primary)
                 .padding(.horizontal, 16)
             
             VStack(spacing: 0) {
@@ -810,7 +810,7 @@ struct UserCustomizationsView: View {
                 
                 HStack {
                     Text("Customize Extensions")
-                        .font(.system(size: 17, weight: .bold))
+                        .font(.system(size: 17, weight: .regular))
                         .foregroundColor(.primary)
                     Spacer()
                     Picker("", selection: customizeAppExtensionsBinding) {
@@ -829,7 +829,7 @@ struct UserCustomizationsView: View {
                 
                 HStack {
                     Text("Default Import Mode")
-                        .font(.system(size: 17, weight: .bold))
+                        .font(.system(size: 17, weight: .regular))
                         .foregroundColor(.primary)
                     Spacer()
                     Picker("", selection: appImportSourceModeBinding) {

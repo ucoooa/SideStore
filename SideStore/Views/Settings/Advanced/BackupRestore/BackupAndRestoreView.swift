@@ -27,8 +27,8 @@ struct BackupAndRestoreView: View {
                 // Section 1: Account, Certificate, & Pairing Data
                 VStack(alignment: .leading, spacing: 8) {
                     Text("ACCOUNT, CERTIFICATE, & PAIRING DATA")
-                        .font(.system(size: 13, weight: .semibold))
-                        .foregroundColor(.secondary)
+                        .font(.system(size: 13, weight: .bold))
+                        .foregroundColor(.primary)
                         .padding(.horizontal, 16)
                     
                     VStack(spacing: 0) {
@@ -40,7 +40,7 @@ struct BackupAndRestoreView: View {
                                     .font(.system(size: 18, weight: .semibold))
                                     .foregroundColor(.primary)
                                 Text("Import Account")
-                                    .font(.system(size: 17, weight: .bold))
+                                    .font(.system(size: 17, weight: .regular))
                                     .foregroundColor(.primary)
                                 Spacer()
                             }
@@ -58,7 +58,7 @@ struct BackupAndRestoreView: View {
                                     .font(.system(size: 18, weight: .semibold))
                                     .foregroundColor(.primary)
                                 Text("Export Account")
-                                    .font(.system(size: 17, weight: .bold))
+                                    .font(.system(size: 17, weight: .regular))
                                     .foregroundColor(.primary)
                                 Spacer()
                             }
@@ -74,8 +74,8 @@ struct BackupAndRestoreView: View {
                 // Section 2: Sources Data
                 VStack(alignment: .leading, spacing: 8) {
                     Text("SOURCES DATA")
-                        .font(.system(size: 13, weight: .semibold))
-                        .foregroundColor(.secondary)
+                        .font(.system(size: 13, weight: .bold))
+                        .foregroundColor(.primary)
                         .padding(.horizontal, 16)
                     
                     VStack(spacing: 0) {
@@ -87,7 +87,7 @@ struct BackupAndRestoreView: View {
                                     .font(.system(size: 18, weight: .semibold))
                                     .foregroundColor(.primary)
                                 Text("Import Sources")
-                                    .font(.system(size: 17, weight: .bold))
+                                    .font(.system(size: 17, weight: .regular))
                                     .foregroundColor(.primary)
                                 Spacer()
                             }
@@ -105,7 +105,7 @@ struct BackupAndRestoreView: View {
                                     .font(.system(size: 18, weight: .semibold))
                                     .foregroundColor(.primary)
                                 Text("Export Sources")
-                                    .font(.system(size: 17, weight: .bold))
+                                    .font(.system(size: 17, weight: .regular))
                                     .foregroundColor(.primary)
                                 Spacer()
                             }

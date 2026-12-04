@@ -72,7 +72,7 @@ struct CertificatePortalDetailView: View {
                         Spacer()
                         Image(systemName: "trash")
                         Text("Revoke Certificate on Portal")
-                            .fontWeight(.semibold)
+                            .fontWeight(.regular)
                         Spacer()
                     }
                 }
