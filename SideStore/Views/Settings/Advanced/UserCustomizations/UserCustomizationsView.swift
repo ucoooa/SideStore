@@ -581,7 +581,7 @@ struct UserCustomizationsView: View {
                 HStack {
                     Text(value.isEmpty ? placeholder : (unit != nil ? "\(value) \(unit!)" : value))
                         .font(.system(size: 15))
-                        .foregroundColor(value.isEmpty ? Color.white.opacity(0.3) : .white)
+                        .foregroundColor(Color(uiColor: .placeholderText))
                     Spacer()
                 }
                 .padding(.horizontal, 12)

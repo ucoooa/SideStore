@@ -754,7 +754,7 @@ struct AnisetteDataView: View {
                 #else
                 TextField(placeholder, text: text)
                     .font(.system(size: 13, design: .monospaced))
-                    .foregroundColor(.white)
+                    .foregroundColor(.primary)
                     .padding(8)
                     .background(Color.black.opacity(0.05))
                     .cornerRadius(8)
