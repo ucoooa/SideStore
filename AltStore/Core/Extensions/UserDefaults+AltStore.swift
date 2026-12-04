@@ -553,9 +553,10 @@ public extension UserDefaults
             #keyPath(UserDefaults.isAnisetteOfflineMode): false,
             #keyPath(UserDefaults.disableAnisetteRotation): false,
             #keyPath(UserDefaults.useOnDeviceAnisette): true,
-            #keyPath(UserDefaults.useLocalVPN): true,
+            #keyPath(UserDefaults.useLocalVPN): false,
             #keyPath(UserDefaults.acceptIPv6ConnectionConfig): false,
             #keyPath(UserDefaults.isAutoRetryRemotePairingPortEnabled): true,
+            #keyPath(UserDefaults.remotePairingPortOverride): 49152,
             #keyPath(UserDefaults.enableEMPforWireguard): false,
             #keyPath(UserDefaults.skipNonCopyableBackupFiles): true,
             

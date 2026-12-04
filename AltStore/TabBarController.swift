@@ -12,10 +12,8 @@ extension TabBarController
 {
     private enum Tab: Int, CaseIterable
     {
-        case news
+        case apps
         case sources
-        case browse
-        case myApps
         case settings
     }
 }
@@ -42,8 +40,6 @@ final class TabBarController: UITabBarController
         super.viewDidLoad()
         debugLog("[TabBarController] viewDidLoad()")
         
-        let browseNavigationController = self.viewControllers![Tab.browse.rawValue] as! UINavigationController
-        browseNavigationController.tabBarItem.image = UIImage(systemName: "bag")
         
         let sourcesNavigationController = self.viewControllers![Tab.sources.rawValue] as! UINavigationController
         self.sourcesViewController = sourcesNavigationController.viewControllers.first as? SourcesViewController
@@ -100,7 +96,7 @@ private extension TabBarController
 {
     @objc func importApp(_ notification: Notification)
     {
-        self.selectedIndex = Tab.myApps.rawValue
+        self.selectedIndex = Tab.apps.rawValue
     }
 
     @objc func openErrorLog(_ notification: Notification)

@@ -230,8 +230,8 @@ final class SettingsViewController: UITableViewController
         // --- iOS 26 fix ---
         if #available(iOS 26.0, *) {
             let appearance = UINavigationBarAppearance()
-            appearance.titleTextAttributes = [.foregroundColor: UIColor.white]
-            appearance.largeTitleTextAttributes = [.foregroundColor: UIColor.white]
+            appearance.titleTextAttributes = [.foregroundColor: UIColor.black]
+            appearance.largeTitleTextAttributes = [.foregroundColor: UIColor.black]
             navigationController?.navigationBar.standardAppearance = appearance
             navigationController?.navigationBar.scrollEdgeAppearance = appearance       // required for iOS 26, maybe enforce it in storyboard?
         }
@@ -315,8 +315,8 @@ final class SettingsViewController: UITableViewController
             {
                 let appearance = UINavigationBarAppearance()
                 appearance.configureWithDefaultBackground()
-                appearance.titleTextAttributes = [.foregroundColor: UIColor.white]
-                appearance.largeTitleTextAttributes = [.foregroundColor: UIColor.white]
+                appearance.titleTextAttributes = [.foregroundColor: UIColor.black]
+                appearance.largeTitleTextAttributes = [.foregroundColor: UIColor.black]
                 controller.navigationItem.largeTitleDisplayMode = .always
                 controller.navigationItem.standardAppearance = appearance
                 controller.navigationItem.scrollEdgeAppearance = appearance
@@ -352,7 +352,7 @@ private extension SettingsViewController
             string: appVersion,
             attributes: [
                 .font: UIFont.systemFont(ofSize: 14),
-                .foregroundColor: UIColor.white.withAlphaComponent(0.7),
+                .foregroundColor: UIColor.black.withAlphaComponent(0.7),
                 .paragraphStyle: paragraphStyle
             ]
         )
@@ -361,7 +361,7 @@ private extension SettingsViewController
             string: "\n" + iosVersion,
             attributes: [
                 .font: UIFont.systemFont(ofSize: 12),
-                .foregroundColor: UIColor.white.withAlphaComponent(0.5),
+                .foregroundColor: UIColor.black.withAlphaComponent(0.5),
                 .paragraphStyle: paragraphStyle
             ]
         )
@@ -385,7 +385,7 @@ private extension SettingsViewController
             string: "Copied! ",
             attributes: [
                 .font: UIFont.systemFont(ofSize: 14),
-                .foregroundColor: UIColor.white.withAlphaComponent(0.7),
+                .foregroundColor: UIColor.black.withAlphaComponent(0.7),
                 .paragraphStyle: paragraphStyle
             ]
         )

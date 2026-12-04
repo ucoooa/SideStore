@@ -226,6 +226,14 @@ public class DatabaseManager: @unchecked Sendable
             
             // Make sure to always update source URL to be current.
             try! altStoreSource.setSourceURL(Source.altStoreSourceURL)
+
+            // Remove the legacy upstream SideStore source (replaced by our own source).
+            let legacySourceID = "sidestore.io/apps-v2.json"
+            if let legacySource = Source.first(satisfying: NSPredicate(format: "%K == %@", #keyPath(Source.identifier), legacySourceID), in: context),
+               legacySource.identifier != Source.altStoreIdentifier
+            {
+                context.delete(legacySource)
+            }
             
             let storeApp: StoreApp
             

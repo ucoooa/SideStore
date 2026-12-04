@@ -1,0 +1,41 @@
+{
+  "name": "SideStore",
+  "identifier": "com.ucoooa.sidestore.source",
+  "subtitle": "SideStore \u2014 sideload apps without a computer",
+  "description": "SideStore is a fork of AltStore that doesn't require an AltServer. This source contains only SideStore itself, for self-update.",
+  "iconURL": "https://raw.githubusercontent.com/ucoooa/SideStore/develop/icon.png",
+  "website": "https://github.com/ucoooa/SideStore",
+  "apps": [
+    {
+      "name": "SideStore",
+      "bundleIdentifier": "com.SideStore.SideStore",
+      "developerName": "SideStore",
+      "localizedDescription": "SideStore is a fork of AltStore that doesn't require an AltServer. Install apps using your Apple ID.",
+      "iconURL": "https://raw.githubusercontent.com/ucoooa/SideStore/develop/icon.png",
+      "subtitle": "Sideload apps without a computer",
+      "versions": [
+        {
+          "version": "0.7.0",
+          "date": "2026-12-04T00:00:00Z",
+          "downloadURL": "https://github.com/ucoooa/SideStore/releases/download/nightly/SideStore.ipa",
+          "size": 30681634,
+          "minOSVersion": "15.0"
+        }
+      ],
+      "releaseChannels": [
+        {
+          "track": "nightly",
+          "releases": [
+            {
+              "version": "0.7.0",
+              "date": "2026-12-04T00:00:00Z",
+              "downloadURL": "https://github.com/ucoooa/SideStore/releases/download/nightly/SideStore.ipa",
+              "size": 30681634,
+              "minOSVersion": "15.0"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

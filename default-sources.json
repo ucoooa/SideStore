@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "default": [
+    {
+      "identifier": "raw.githubusercontent.com/ucoooa/sidestore/develop/apps.json",
+      "sourceURL": "https://raw.githubusercontent.com/ucoooa/SideStore/develop/apps.json"
+    }
+  ],
+  "sources": [
+    {
+      "identifier": "raw.githubusercontent.com/ucoooa/sidestore/develop/apps.json",
+      "sourceURL": "https://raw.githubusercontent.com/ucoooa/SideStore/develop/apps.json"
+    }
+  ]
+}
