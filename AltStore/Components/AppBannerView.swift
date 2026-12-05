@@ -274,6 +274,10 @@ extension AppBannerView
                 
                 self.button.countdownDate = nil
                 
+                // Round 7: UPDATE pill uses the app's primary purple (same as ACTIVATE),
+                // not the leftover countdown green (PillButton background == tintColor).
+                self.button.tintColor = .altPrimary
+                
             case .custom(let buttonTitle):
                 self.button.setTitle(buttonTitle, for: .normal)
                 self.button.accessibilityLabel = buttonTitle
